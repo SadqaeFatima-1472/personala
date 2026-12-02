@@ -17,6 +17,15 @@
   .live-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal, #14B8A9); box-shadow: 0 0 6px var(--teal, #14B8A9); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
 
+  /* ── Demo video ── */
+  .video-block { background: var(--navy-deep, #14153E); border: 1px solid var(--panel-border-soft, rgba(90,100,220,0.18)); margin-bottom: 2rem; padding: 2rem; }
+  .video-block h2 { font-size: 1.4rem; margin-bottom: .5rem; }
+  .video-block > p.desc { color: var(--text-secondary, rgba(220,218,240,0.55)); font-size: 13.5px; margin-bottom: 1.5rem; max-width: 640px; line-height: 1.6; }
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--panel-border-soft, rgba(90,100,220,0.18)); border-radius: 6px; overflow: hidden; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-link { display: inline-block; margin-top: 1rem; font-size: 13px; color: var(--orange2, #FFB85C); text-decoration: none; }
+  .video-link:hover { text-decoration: underline; }
+
   .act { background: var(--navy-deep, #14153E); border: 1px solid var(--panel-border-soft, rgba(90,100,220,0.18)); margin-bottom: 2rem; padding: 2rem; }
   .act-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--orange2, #FFB85C); border: 1px solid rgba(255,184,92,0.3); background: rgba(255,138,61,0.07); padding: 3px 10px; display: inline-block; margin-bottom: 1rem; }
   .act h2 { font-size: 1.4rem; margin-bottom: .5rem; }
@@ -70,6 +79,10 @@
 
   .status-line { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text-secondary, rgba(220,218,240,0.45)); margin-top: 1rem; min-height: 18px; }
   .status-line.err { color: #EF4444; }
+
+  @media (max-width: 600px) {
+    .video-block, .act { padding: 1.25rem; }
+  }
 </style>
 </head>
 <body>
@@ -81,6 +94,22 @@
     <p class="eyebrow"><span class="live-dot">Live · Real Model</span></p>
     <h1>Watch Payesh catch it, live</h1>
     <p>Every action below calls the real Payesh API through a secured proxy — nothing here is scripted or pre-recorded. Runs against an isolated demo environment, fully separate from any real customer's data.</p>
+  </div>
+
+  <!-- DEMO VIDEO -->
+  <div class="video-block">
+    <h2>See Payesh in action</h2>
+    <p class="desc">Short on time? Watch the walkthrough first, then try the live simulations below.</p>
+    <div class="video-frame">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/qRjCnxt-gUs?rel=0"
+        title="Payesh demo video"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+    <a class="video-link" href="https://www.youtube.com/watch?v=qRjCnxt-gUs" target="_blank" rel="noopener">Open on YouTube</a>
   </div>
 
   <!-- ACT 1: Fraud catch -->
