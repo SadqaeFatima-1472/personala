@@ -94,6 +94,7 @@
       <div class="section-head">
         <span class="kicker">A WORKING EXAMPLE</span>
         <h2>Lifecycle audit trails in a regulated domain.</h2>
+        <!-- CHECK: every capability described in the next two paragraphs (logged retrain triggers, corpus/weights snapshots, separate promotion sign-off, hash-chained immutable records) must be live today, not planned. Change any that are planned to "is designed to" or "will". -->
         <p>For the last two years I've built and operated MaqasidAI/MACI, a production compliance system for Islamic financial and religious content, chosen because it has explicit, checkable rules and real institutional consequences for getting it wrong. The system doesn't just check outputs against those rules — it maintains a governed lineage across the model's entire operational life, not just at deployment.</p>
         <p>Concretely: every retraining event is triggered by a logged, attributable cause — a new fiqh ruling entering the reference corpus, a classification-error pattern crossing a threshold, a scheduled refresh — rather than happening silently. Every model version is tied to the exact snapshot of the reference corpus and classifier weights that produced it, so "what did the system know when it made this decision six weeks ago" is a lookup, not a reconstruction project. Every promotion from staging to production requires a recorded sign-off, distinct from the retraining event itself, so a model can be retrained without being live and live without being the most recently retrained. And every one of those events — retrain, promotion, rollback — writes an immutable, timestamped, hash-chained record, so the full history is independently replayable rather than resting on the operating team's word.</p>
       </div>
@@ -101,7 +102,8 @@
         <div class="bio-avatar">01</div>
         <div>
           <h3>Note on scope</h3>
-          <p>None of this is exotic — it's closer to a deployment pipeline with unusually strict logging discipline than to novel ML research. What makes it governance-relevant rather than just good engineering hygiene is the design choice underneath it: the system treats "which version, from where, approved by whom" as a first-class, externally verifiable question — not an internal engineering log that happens to exist if someone thinks to check it. That distinction is the difference between an audit trail an auditor can use and a set of logs an auditor has to be given a guided tour of.</p>
+          <p>Everything described in this memo refers to MaqasidAI/MACI. It does not describe Payesh (formerly Strataforge Sentinel), Strataforge3's audit and monitoring service, which is a separate product.</p>
+          <p style="margin-top:.8rem;">None of this is exotic — it's closer to a deployment pipeline with unusually strict logging discipline than to novel ML research. What makes it governance-relevant rather than just good engineering hygiene is the design choice underneath it: the system treats "which version, from where, approved by whom" as a first-class, externally verifiable question — not an internal engineering log that happens to exist if someone thinks to check it. That distinction is the difference between an audit trail an auditor can use and a set of logs an auditor has to be given a guided tour of.</p>
         </div>
       </div>
     </div>
@@ -131,8 +133,9 @@
         <div class="surface">
           <span class="num">03</span>
           <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12M9 21V12h6v9"/></svg></div>
-          <h3>Already implied by regulation</h3>
-          <p>The EU AI Act's post-market monitoring and logging provisions (Articles 9, 12, 17) describe exactly this kind of ongoing traceability — most compliance tooling still ships a single point-in-time document because that's easier to build, not because it's what the regulation asks for.</p>
+          <h3>Pointed to by regulation</h3>
+          <!-- CHECK with a regulatory lawyer: this is my reading of the Act. Post-market monitoring is Article 72; Articles 9, 12 and 17 cover risk management, logging and quality management. -->
+          <p>The EU AI Act's risk-management, logging and quality-management provisions (Articles 9, 12 and 17) point toward this kind of ongoing traceability, and post-market monitoring is covered separately in Article 72. Most compliance tooling still ships a single point-in-time document, which in my reading reflects what is easier to build rather than what the regulation asks for.</p>
         </div>
       </div>
     </div>
