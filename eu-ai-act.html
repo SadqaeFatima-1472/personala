@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EU AI Act Compliance for Fraud & Credit AI — Strataforge Sentinel</title>
-<meta name="description" content="Credit scoring AI is high-risk under the EU AI Act, and some fraud detection systems may be too. Sentinel helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.">
+<title>EU AI Act Compliance for Fraud & Credit AI — Payesh</title>
+<meta name="description" content="Credit scoring AI is high-risk under the EU AI Act, and some fraud detection systems may be too. Payesh helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.">
 
 <!-- FIX: external stylesheet link moved out of <style> and above it, with an absolute path so it resolves correctly regardless of route (e.g. /eu-ai-act) -->
 <link rel="stylesheet" href="/assets/styles.css">
@@ -196,7 +196,12 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <p class="eyebrow">EU AI Act · Compliance Guide for Financial AI</p>
   <h1>Your credit and fraud AI may well be<br><em>in scope.</em></h1>
-  <p class="body">The EU AI Act classifies credit scoring as high-risk, and some AML and fraud-related systems can fall in scope depending on what they do. High-risk means documented, monitored, and auditable, and that documentation takes time to build. Strataforge Sentinel helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.</p>
+  <p class="body">The EU AI Act classifies credit scoring as high-risk, and some AML and fraud-related systems can fall in scope depending on what they do. High-risk means documented, monitored, and auditable, and that documentation takes time to build. Payesh (formerly Sentinel), from Strataforge3, helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.</p>
+
+  <div class="callout note">
+    <div class="cl">◈ Not legal advice</div>
+    <p>Payesh is a technical audit and observability service, not a legal or regulatory adviser. Its documentation supports your compliance work and does not replace legal review or a conformity assessment. See "What Payesh is not" below.</p>
+  </div>
 
   <!-- Deadline hero -->
   <div class="deadline-hero">
@@ -205,6 +210,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
       <p>The Digital Omnibus on AI was formally adopted in June 2026. It moved the deadline for standalone high-risk systems under Annex III, including credit scoring, from August 2, 2026 to December 2, 2027. The obligations were postponed, not removed. The documentation, monitoring and evidence they require take months to build, so teams that start now have time to do it properly.</p>
       <div class="omnibus-note">
         <span style="color:var(--blue);flex-shrink:0;margin-top:1px;">ⓘ</span>
+        <!-- CHECK on EUR-Lex: one source says this was published as Regulation (EU) 2026/1744 in the Official Journal in July 2026. Add the number only once confirmed. -->
         <div><strong>Omnibus update (June 2026):</strong> The European Parliament approved the Digital Omnibus on AI on June 16, 2026, and the Council gave final approval on June 29, 2026. Other parts of the Act, such as the transparency duties and the prohibited-practices rules, are not covered by this delay.</div>
       </div>
     </div>
@@ -232,8 +238,8 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
       <thead><tr><th>AI system type</th><th>Annex III status</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><td>Credit scoring / loan approval</td><td><span class="in-scope">⚠ High-risk</span></td><td style="font-size:13px;color:var(--muted)">Explicitly listed. No exception applies.</td></tr>
-        <tr><td>Insurance underwriting / pricing</td><td><span class="in-scope">⚠ High-risk</span></td><td style="font-size:13px;color:var(--muted)">Explicitly listed under Annex III(5)(c).</td></tr>
-        <tr><td>AML / transaction risk profiling</td><td><span class="in-scope">⚠ High-risk</span></td><td style="font-size:13px;color:var(--muted)">Profiles individuals — falls under essential services access.</td></tr>
+        <tr><td>Life and health insurance risk assessment and pricing</td><td><span class="in-scope">⚠ High-risk</span></td><td style="font-size:13px;color:var(--muted)">Listed under Annex III(5)(c) for life and health insurance.</td></tr>
+        <tr><td>AML / transaction risk profiling</td><td><span class="maybe">⚠ Assess case-by-case</span></td><td style="font-size:13px;color:var(--muted)">Not explicitly listed in Annex III. Depends on what the system does and whether it profiles individuals or affects their access to essential services.</td></tr>
         <tr><td>Fraud detection (narrow, purpose-specific)</td><td><span class="out-scope">✓ Exempt</span></td><td style="font-size:13px;color:var(--muted)">Exception in Annex III(5)(b) — but only if purely fraud-detection.</td></tr>
         <tr><td>Fraud detection (also profiles behaviour / risk)</td><td><span class="maybe">⚠ Assess case-by-case</span></td><td style="font-size:13px;color:var(--muted)">Exception lapses if system characterises individuals beyond fraud signal.</td></tr>
         <tr><td>Internal AI tools (no customer-facing decision)</td><td><span class="out-scope">✓ Likely out of scope</span></td><td style="font-size:13px;color:var(--muted)">Minimal risk if no impact on individuals' rights or access.</td></tr>
@@ -243,7 +249,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <div class="callout gold">
     <div class="cl">◈ The fraud exception is narrower than it looks</div>
-    <p>Annex III creates a carve-out for AI used <strong>specifically to detect financial fraud.</strong> But if your fraud model also generates behavioural risk scores, segments customers, or informs decisions about access to services — the exception lapses and high-risk obligations apply in full. <strong>Each system needs individual assessment.</strong> Sentinel's governance audit includes this classification.</p>
+    <p>Annex III creates a carve-out for AI used <strong>specifically to detect financial fraud.</strong> But if your fraud model also generates behavioural risk scores, segments customers, or informs decisions about access to services — the exception lapses and high-risk obligations apply in full. <strong>Each system needs individual assessment.</strong> Payesh's governance audit includes this classification.</p>
   </div>
 
   <hr class="div">
@@ -252,54 +258,55 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
   <span class="sec-label orange">What high-risk compliance requires</span>
   <h2>Articles 9–17: what you must document and prove.</h2>
 
+  <!-- CHECK: every product layer named below (Explain, Govern, Detect) must exist today. If one is planned, write "planned" in its tag or remove the tag. -->
   <div class="article-grid">
     <div class="article-card">
       <div class="art-num">Article 9</div>
       <div class="art-title">Risk management system</div>
       <div class="art-body">A documented, continuous process for identifying and mitigating risks — from development through decommissioning. Not a one-time assessment.</div>
-      <span class="sentinel-tag">◈ Sentinel produces this</span>
+      <span class="sentinel-tag">◈ Payesh produces this</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 10</div>
       <div class="art-title">Data governance</div>
       <div class="art-body">Training, validation, and testing datasets must be documented, relevant, representative, and free of bias. For credit models: documented data lineage and bias testing.</div>
-      <span class="sentinel-tag">◈ Sentinel covers data section</span>
+      <span class="sentinel-tag">◈ Payesh covers data section</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 11</div>
       <div class="art-title">Technical documentation</div>
       <div class="art-body">Before deployment, providers must produce documentation sufficient for regulators to assess compliance — kept up to date throughout the system's operational life.</div>
-      <span class="sentinel-tag">◈ Sentinel produces this</span>
+      <span class="sentinel-tag">◈ Payesh produces this</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 12</div>
       <div class="art-title">Record-keeping and logging</div>
       <div class="art-body">High-risk systems must log activity automatically to enable post-hoc investigation. DORA overlap applies here for financial institutions.</div>
-      <span class="sentinel-tag">◈ Sentinel audit trail</span>
+      <span class="sentinel-tag">◈ Payesh audit trail</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 13</div>
       <div class="art-title">Transparency</div>
       <div class="art-body">Deployers must be given sufficient information to understand what the system does, its limitations, and how to interpret its outputs. Explainability is a requirement, not a feature.</div>
-      <span class="sentinel-tag">◈ Sentinel Explain layer</span>
+      <span class="sentinel-tag">◈ Payesh Explain layer</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 14</div>
       <div class="art-title">Human oversight</div>
-      <div class="art-body">High-risk systems must enable human oversight. Operators must be able to intervene, override, or halt. Fully automated decisions without a human checkpoint are not compliant.</div>
-      <span class="sentinel-tag">◈ Covered in Sentinel Govern</span>
+      <div class="art-body">High-risk systems must enable human oversight. Systems must be designed so people can oversee them, intervene, override or halt them.</div>
+      <span class="sentinel-tag">◈ Covered in Payesh Govern</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 15</div>
       <div class="art-title">Accuracy and robustness</div>
       <div class="art-body">Systems must maintain appropriate accuracy throughout their lifecycle. Performance must be documented, monitored, and demonstrated — not assumed from training metrics alone.</div>
-      <span class="sentinel-tag">◈ Sentinel Detect layer</span>
+      <span class="sentinel-tag">◈ Payesh Detect layer</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 17</div>
       <div class="art-title">Quality management system</div>
       <div class="art-body">Providers must have a QMS covering risk management, testing, monitoring, corrective action, and documentation throughout the system's life.</div>
-      <span class="sentinel-tag">◈ Sentinel Govern layer</span>
+      <span class="sentinel-tag">◈ Payesh Govern layer</span>
     </div>
   </div>
 
@@ -338,17 +345,18 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
     <div class="fine-cell"><div class="fine-num" style="color:var(--muted)">€7.5M</div><div class="fine-lbl">or 1% global turnover — incorrect information to authorities</div></div>
   </div>
 
+  <!-- CHECK: confirm the Article 73 reporting periods against the Official Journal text before relying on this box. Have a regulatory lawyer read it. -->
   <div class="callout red">
     <div class="cl">⚠ Serious incident reporting</div>
-    <p>A "serious incident" includes systematic discriminatory credit decisions or AML failures causing regulatory breaches. <strong>Reporting timeline: 15 working days from awareness.</strong> This requires an audit trail that exists before the incident — not one assembled after the call from the regulator.</p>
+    <p>A "serious incident" can include, for example, a malfunction that leads to an infringement of obligations protecting fundamental rights, such as systematic discriminatory credit decisions. <strong>Under Article 73, reporting is generally due within 15 days of awareness, with shorter periods for some cases.</strong> Obligations differ for providers and deployers. This requires an audit trail that exists before the incident — not one assembled after the call from the regulator.</p>
   </div>
 
   <hr class="div">
 
-  <!-- What Sentinel produces -->
-  <span class="sec-label teal">What Sentinel produces</span>
+  <!-- What Payesh produces -->
+  <span class="sec-label teal">What Payesh produces</span>
   <h2>Supporting documentation for Articles 9–17. In 5–7 days.</h2>
-  <p class="body">Sentinel produces the <strong>technical documentation, monitoring evidence, and explainability outputs</strong> that Articles 9–17 require you to have — the things your compliance team, legal team, and regulator will ask for.</p>
+  <p class="body">Payesh produces the <strong>technical documentation, monitoring evidence, and explainability outputs</strong> that Articles 9–17 require you to have — the things your compliance team, legal team, and regulator will ask for.</p>
 
   <div class="deliverable-list">
     <div class="del-row"><div class="del-art">Art. 9</div><div class="del-content"><h4>Risk management system documentation</h4><p>Continuous risk identification and mitigation record — recall decay, feature drift signals, alert history, and corrective action log.</p></div><div class="del-status">✓ Included</div></div>
@@ -361,27 +369,27 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <div class="callout note">
     <div class="cl">◈ DORA overlap</div>
-    <p>For financial institutions, the EU AI Act sits alongside DORA (applies from January 2025). DORA requires ICT risk management, incident reporting, and third-party risk oversight. <strong>Sentinel's audit trail and monitoring documentation can serve as supporting evidence under both frameworks</strong> — it supports your compliance work and does not satisfy either framework on its own.</p>
+    <p>For financial institutions, the EU AI Act sits alongside DORA (applies from January 2025). DORA requires ICT risk management, incident reporting, and third-party risk oversight. <strong>Payesh's audit trail and monitoring documentation can serve as supporting evidence under both frameworks</strong> — it supports your compliance work and does not satisfy either framework on its own.</p>
   </div>
 
   <hr class="div">
 
   <!-- Case studies -->
-  <span class="sec-label teal">Proven methodology</span>
-  <h2>Two case studies on public datasets. Real numbers.</h2>
-  <p class="body">The documentation Sentinel produces is grounded in a validated observability methodology — not a template. Two case studies on public datasets demonstrate the monitoring approach that underlies every audit engagement.</p>
+  <span class="sec-label teal">Methodology in practice</span>
+  <h2>Two illustrative case studies on public datasets.</h2>
+  <p class="body">The documentation Payesh produces is grounded in an observability methodology, not a template. Two simulated-drift case studies on public datasets illustrate the monitoring approach behind every audit engagement.</p>
 
   <div class="cs-cards">
     <a href="case-study-fraud.html" class="cs-card c1">
       <div class="cs-tag">Case Study 1</div>
       <h4>ULB Credit Card Fraud</h4>
-      <p>284,807 transactions · 29-point recall drop caught · PSI 5× climb detected before loss event</p>
+      <p>284,807 transactions · Recall fell 29 points across five simulated periods and a recall alert fired</p>
       <div class="cs-arrow">Read case study →</div>
     </a>
     <a href="case-study-ieee.html" class="cs-card c2">
       <div class="cs-tag">Case Study 2</div>
       <h4>IEEE-CIS Fraud Detection</h4>
-      <p>590,540 transactions · 5 periods · 0 false alarms · stable band 65–72% recall throughout</p>
+      <p>590,540 transactions · 5 simulated periods · No alerts fired · stable band 65–72% recall throughout</p>
       <div class="cs-arrow">Read case study →</div>
     </a>
   </div>
@@ -390,7 +398,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <!-- MEMO TEASER -->
   <span class="sec-label blue">Research · Working memo</span>
-  <h2>The governance argument behind Sentinel.</h2>
+  <h2>The governance argument behind Payesh.</h2>
   <p class="body">The distinction between drift detection and output admissibility — what the EU AI Act actually needs from monitoring systems — is explored in depth in a working memo published by Strataforge3's founder.</p>
 
   <div class="memo-teaser">
@@ -413,15 +421,15 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <!-- Honest box -->
   <div class="honest-box">
-    <h4>What Sentinel is not</h4>
-    <p>Sentinel is a technical audit and observability service, not a legal or regulatory adviser. The documentation it produces supports your compliance function — it does not replace legal review, a conformity assessment, or EU database registration, all of which remain your responsibility. If you are uncertain whether your specific AI system falls under Annex III, consult a regulatory lawyer before relying on any technical output.</p>
+    <h4>What Payesh is not</h4>
+    <p>Payesh is a technical audit and observability service, not a legal or regulatory adviser. The documentation it produces supports your compliance function — it does not replace legal review, a conformity assessment, or EU database registration, all of which remain your responsibility. If you are uncertain whether your specific AI system falls under Annex III, consult a regulatory lawyer before relying on any technical output.</p>
   </div>
 
   <div class="bottom-cta">
     <h2>Start closing the documentation gap in 5–7 days.</h2>
     <p>Articles 9–17 technical documentation, monitoring evidence, and explainability outputs — without system access, without downtime, and without a six-month engagement.</p>
     <div class="cta-row">
-      <button class="btn-pr" onclick="window.location.href='mailto:hello@strataforge3.com?subject=EU%20AI%20Act%20Compliance%20-%20Sentinel%20Documentation'">Get the documentation →</button>
+      <button class="btn-pr" onclick="window.location.href='mailto:hello@strataforge3.com?subject=EU%20AI%20Act%20Compliance%20-%20Payesh%20Documentation'">Get the documentation →</button>
       <button class="btn-gh" onclick="window.location.href='sentinel.html'">See full audit scope</button>
       <button class="btn-gh" onclick="window.location.href='pricing.html'">View pricing</button>
     </div>
