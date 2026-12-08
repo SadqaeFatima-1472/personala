@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>False-Alarm Resistance: Model Stability on IEEE-CIS Fraud — Strataforge Sentinel</title>
-<meta name="description" content="590,540 transactions. 5 production periods. No false alarms. Sentinel's second case study validates the other half of what a monitoring system must prove.">
+<title>False-Alarm Resistance: Model Stability on IEEE-CIS Fraud — Payesh</title>
+<meta name="description" content="590,540 transactions. 5 simulated periods. No alerts fired. Payesh's second case study is a first sanity check that it stays quiet when a model is stable.">
 <!-- FIX: absolute path so it resolves correctly regardless of route -->
 <link rel="stylesheet" href="/assets/styles.css">
 <style>
@@ -128,28 +128,29 @@
     <span class="meta-item">◈ <span>XGBoost · Optuna 18 trials</span></span>
   </div>
 
-  <div class="verified-badge">✓ Public dataset · Reproducible · Independently verifiable</div>
+  <div class="verified-badge">✓ Built on a public dataset · Code and results will be released in our public research repository</div>
   <div class="research-badge">
     ◈ Methodology detailed in a manuscript under peer review — <em>"Lightweight Model Monitoring Framework for Production Fraud Detection Systems: A Statistical Approach with Business-Aware Optimization"</em> — submitted to Wiley (MLOps)
   </div>
 
   <div class="sum-strip">
     <div class="sum-cell"><div class="sum-num" style="color:#14B8A9;">0.888</div><div class="sum-lbl">ROC-AUC (harder dataset)</div></div>
-    <div class="sum-cell"><div class="sum-num" style="color:#FFB85C;">0 alerts</div><div class="sum-lbl">False alarms across 5 periods</div></div>
+    <div class="sum-cell"><div class="sum-num" style="color:#FFB85C;">0 alerts</div><div class="sum-lbl">No alerts fired across 5 simulated periods</div></div>
     <div class="sum-cell"><div class="sum-num" style="color:#14B8A9;">65–72%</div><div class="sum-lbl">Recall band — stable throughout</div></div>
-    <div class="sum-cell"><div class="sum-num" style="color:#FF8A3D;">+21 pts</div><div class="sum-lbl">Recall recovered via threshold (0.15)</div></div>
+    <div class="sum-cell"><div class="sum-num" style="color:#FF8A3D;">+21 pts</div><div class="sum-lbl">Recall recovered via threshold (0.15), at the cost of precision falling from 47.7% to 21.1%</div></div>
   </div>
 
   <!-- Why a second dataset -->
   <span class="sec-label">Why a second dataset</span>
   <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">A monitoring system must also know when to stay silent.</h2>
-  <p class="body">Our first case study showed Sentinel catching a real recall collapse on the ULB Credit Card Fraud dataset. A monitoring system is only useful if its alerts mean something — which means it also needs to <strong>correctly say nothing is wrong when nothing is wrong.</strong></p>
+  <p class="body">Our first case study showed Payesh (formerly Sentinel) firing a recall alert when a model's recall fell on the ULB Credit Card Fraud dataset. A monitoring system is only useful if its alerts mean something — which means it also needs to <strong>say nothing is wrong when nothing is wrong.</strong></p>
   <p class="body">IEEE-CIS Fraud Detection is a good test of exactly that: larger (590,540 transactions), messier (434 raw columns including transaction metadata and device/identity data), and with a fraud rate <strong>20× higher</strong> than the Credit Card dataset (3.499% vs 0.173%).</p>
 
   <div class="callout insight">
     <div class="callout-label">◈ The two-sided test</div>
-    <p>Case Study 1 proved Sentinel catches a real failure. <strong>Case Study 2 proves Sentinel doesn't manufacture false alarms.</strong> You need both to trust a monitoring system. A system that fires on everything is as useless as one that fires on nothing.</p>
-    <p style="margin-top:.6rem;">This dual-outcome design — one model degrading, correctly flagged; one model holding steady, correctly left alone — mirrors the evaluation approach used in the underlying research above: a monitoring method is only credible if it's validated against both a true failure and a true negative, not just one favorable dataset.</p>
+    <p>Case Study 1 showed Payesh raising a recall alert when a model degraded. <strong>Case Study 2 is a first sanity check that Payesh stays quiet when a model is stable.</strong> You need both to trust a monitoring system. A system that fires on everything is as useless as one that fires on nothing.</p>
+    <p style="margin-top:.6rem;">Five periods on one model cannot establish a false-alarm rate. Our Monte Carlo benchmark measures it directly: 2.4% on synthetic null data and 4.0% on real reference data.</p>
+    <p style="margin-top:.6rem;">This dual-outcome design — one model degrading, one holding steady — mirrors the evaluation approach used in the underlying research above: a monitoring method should be checked against both a failure case and a stable case, not just one favorable dataset.</p>
   </div>
 
   <hr style="border:none;border-top:1px solid rgba(90,100,220,0.18);margin:2rem 0;">
@@ -185,8 +186,8 @@
 
   <!-- Threshold optimization -->
   <span class="sec-label">Threshold optimization</span>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">Default threshold left 21 points of recall on the table.</h2>
-  <p class="body">As with the Credit Card model, the default 0.50 threshold was the wrong threshold. Sentinel's cost-aware threshold analysis found the optimal decision boundary at <strong>0.15</strong> — a larger swing than Case Study 1's correction, because higher fraud rates change the optimal cost structure significantly.</p>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">Default threshold left 21 points of recall on the table, at a precision cost.</h2>
+  <p class="body">As with the Credit Card model, the default 0.50 threshold was the wrong threshold. Payesh's cost-aware threshold analysis found the optimal decision boundary at <strong>0.15</strong> — a larger swing than Case Study 1's correction, because higher fraud rates change the optimal cost structure significantly.</p>
 
   <div class="tbl-wrap">
     <table class="tbl">
@@ -210,15 +211,15 @@
 
   <div class="callout result">
     <div class="callout-label">◈ Result</div>
-    <p>Moving to the cost-optimal threshold recovered <strong>21 points of recall</strong> and reduced projected cost by <strong>$32,160</strong> on the test set. The default decision boundary almost never reflects the actual fraud-rate and cost structure of a production system.</p>
+    <p>Moving to the cost-optimal threshold recovered <strong>21 points of recall</strong>, at the cost of precision falling from 47.7% to 21.1%, and reduced projected cost by <strong>$32,160</strong> on the test set. The default decision boundary almost never reflects the actual fraud-rate and cost structure of a production system.</p>
   </div>
 
   <hr style="border:none;border-top:1px solid rgba(90,100,220,0.18);margin:2rem 0;">
 
   <!-- Five periods -->
   <span class="sec-label">Production drift monitoring</span>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">Five periods. No false alarms. Sentinel stayed silent.</h2>
-  <p class="body">Using the 0.15 threshold, we ran the same five-period drift simulation used in Case Study 1. Period-to-period fraud rate ranged from 2.99% to 4.22% — genuine, non-trivial variation. The question: would Sentinel fire a false alarm?</p>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">Five simulated periods. No alerts fired.</h2>
+  <p class="body">Using the 0.15 threshold, we ran the same five-period drift simulation used in Case Study 1. Period-to-period fraud rate ranged from 2.99% to 4.22% — genuine, non-trivial variation. The question: would Payesh fire an alert?</p>
 
   <div class="tbl-wrap">
     <table class="tbl">
@@ -244,33 +245,33 @@
 
   <div class="callout result">
     <div class="callout-label">◈ Key result</div>
-    <p>Recall held in a tight <strong>65.3–72.5% band</strong> across all five periods. No period dropped below the 60% alert threshold. PSI stayed well under the levels that preceded the Credit Card model's Period 5 breakdown (0.0104 there vs. a peak of 0.0127 here, <strong>without the corresponding recall collapse</strong>). Zero false alarms fired.</p>
+    <p>Recall held in a tight <strong>65.3–72.5% band</strong> across all five periods. No period dropped below the 60% alert threshold, and no alerts fired. Mean PSI is not comparable across models. Here it peaked at 0.0127, higher than the 0.0104 seen when the ULB model's recall collapsed. What separated the two cases was <strong>recall against the alert floor</strong>, not mean PSI.</p>
   </div>
 
   <hr style="border:none;border-top:1px solid rgba(90,100,220,0.18);margin:2rem 0;">
 
-  <!-- What together they prove -->
-  <span class="sec-label">What the two case studies together prove</span>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">One model failed. One held. Sentinel told the difference.</h2>
+  <!-- What together they show -->
+  <span class="sec-label">What the two case studies together show</span>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.2;margin-bottom:.8rem;">One model's recall fell. One held. Payesh's alerts followed recall.</h2>
 
   <div class="contrast">
     <div class="contrast-cell case1">
       <div class="contrast-head">🔴 Case Study 1 — Recall Decay Detection (ULB)</div>
       <div class="contrast-item"><span style="color:#EF4444;flex-shrink:0">✕</span> Recall: 88.9% → 60.0% (−29 pts)</div>
-      <div class="contrast-item"><span style="color:#EF4444;flex-shrink:0">✕</span> PSI climbed 5× on Amount_log</div>
-      <div class="contrast-item"><span style="color:#EF4444;flex-shrink:0">✕</span> RECALL_ALERT fired at Period 5</div>
-      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Sentinel caught it correctly</div>
+      <div class="contrast-item"><span style="color:#EF4444;flex-shrink:0">✕</span> Amount_log PSI rose from 0.010 to 0.087</div>
+      <div class="contrast-item"><span style="color:#EF4444;flex-shrink:0">✕</span> Recall fell below the 70% alert threshold</div>
+      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Recall alert fired at period 5</div>
     </div>
     <div class="contrast-cell case2">
       <div class="contrast-head">✅ Case Study 2 — False-Alarm Resistance (IEEE-CIS)</div>
       <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Recall: 65.3–72.5% (stable band)</div>
-      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> PSI stayed within safe range</div>
+      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Mean PSI peaked at 0.0127</div>
       <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> No alerts — 5/5 periods healthy</div>
-      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Sentinel stayed silent correctly</div>
+      <div class="contrast-item"><span style="color:#14B8A9;flex-shrink:0">✓</span> Payesh stayed quiet</div>
     </div>
   </div>
 
-  <p class="body">Together, these two studies apply the same monitoring methodology — described in the Wiley submission referenced above — to two different outcomes: <strong>one model degrading, correctly flagged; one model holding steady, correctly left alone.</strong> That's the minimum viable test of whether a monitoring system is actually measuring something real rather than generating noise.</p>
+  <p class="body">Together, these two studies apply the same monitoring methodology — described in the Wiley submission referenced above — to two different outcomes: <strong>one model's recall falling and an alert firing; one model holding steady and no alert firing.</strong> They are two illustrative cases on public data, not a measurement of detection or false-alarm rates.</p>
 
   <div class="callout note">
     <div class="callout-label">Methodology note</div>
@@ -280,9 +281,9 @@
 
   <div class="bottom-cta">
     <h2 style="font-family:'Playfair Display',serif;font-size:1.55rem;margin-bottom:.5rem;">Can your production model tell you if it's still working?</h2>
-    <p>A Sentinel audit answers that in 5–7 days — without system access, using your existing prediction logs.</p>
+    <p>A Payesh audit answers that in 5–7 days — without system access, using your existing prediction logs.</p>
     <div class="cta-row">
-      <button class="btn-pr" onclick="window.location.href='mailto:hello@strataforge3.com?subject=Sentinel%20Audit%20-%20IEEE%20Case%20Study'">Book a Sentinel audit →</button>
+      <button class="btn-pr" onclick="window.location.href='mailto:hello@strataforge3.com?subject=Payesh%20Audit%20-%20IEEE%20Case%20Study'">Book a Payesh audit →</button>
       <button class="btn-gh" onclick="window.location.href='case-study-fraud.html'">← Case Study 1</button>
       <button class="btn-gh" onclick="window.location.href='sentinel.html'">Full methodology</button>
     </div>
