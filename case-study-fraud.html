@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recall Decay Detection: Silent Fraud Model Failure — Strataforge Sentinel</title>
-<meta name="description" content="284,807 transactions. 29-point recall drop. Caught before it became a loss event. How Sentinel detected silent production model failure on the ULB Credit Card Fraud dataset.">
+<title>Recall Decay Detection: Silent Fraud Model Failure — Payesh</title>
+<meta name="description" content="284,807 transactions. A 29-point recall drop across five simulated periods, and the recall alert that fired. How Payesh (formerly Sentinel) monitored a fraud model on the public ULB Credit Card Fraud dataset.">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -189,11 +189,11 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
     <span class="meta-item">◈ <span>Dataset: ULB Credit Card Fraud (Kaggle)</span></span>
     <span class="meta-item">◈ <span>284,807 transactions</span></span>
     <span class="meta-item">◈ <span>XGBoost · Optuna-tuned (40 trials)</span></span>
-    <span class="meta-item">◈ <span>Monitoring: Strataforge Sentinel</span></span>
+    <span class="meta-item">◈ <span>Monitoring: Payesh (formerly Sentinel)</span></span>
   </div>
 
   <div class="verified-badge">
-    ✓ Fully reproducible · Public dataset · Every number below is independently verifiable
+    ✓ Built on a public dataset · Code and results will be released in our public research repository
   </div>
   <div class="research-badge">
     ◈ Methodology detailed in a manuscript under peer review — <em>"Lightweight Model Monitoring Framework for Production Fraud Detection Systems: A Statistical Approach with Business-Aware Optimization"</em> — submitted to Wiley (MLOps)
@@ -211,7 +211,7 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
     </div>
     <div class="sum-cell">
       <div class="sum-num warn">−29 pts</div>
-      <div class="sum-lbl">Recall drop across 5 periods</div>
+      <div class="sum-lbl">Recall drop across 5 simulated periods</div>
     </div>
     <div class="sum-cell">
       <div class="sum-num orange">0.73</div>
@@ -222,7 +222,7 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
   <!-- Setup -->
   <span class="sec-label">The setup</span>
   <h2>A strong model. Trained, validated, deployed. Then what?</h2>
-  <p class="body">We trained a fraud classifier on the ULB Credit Card Fraud dataset — 284,807 transactions, only 492 of them fraud. This is a standard, widely-used benchmark, which matters here: it means every number below can be independently checked by anyone who downloads the same public dataset.</p>
+  <p class="body">We trained a fraud classifier on the ULB Credit Card Fraud dataset — 284,807 transactions, only 492 of them fraud. This is a standard, widely-used public benchmark, which matters here: anyone can download the same dataset, and we will release our code and results in our public research repository.</p>
   <p class="body">The monitoring layer applied here follows a business-aware threshold-optimization approach — cost-sensitivity analysis rather than a fixed default cutoff — which is the core contribution of the methodology paper referenced above.</p>
   <p class="body">After feature engineering — 9 engineered features added to the original 28 PCA components (rolling stats, interaction terms, log-transformed amount) for 38 features total — and a 40-trial Optuna search optimizing for PR-AUC, the final model scored:</p>
 
@@ -254,7 +254,7 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
   <span class="sec-label">The real question</span>
   <h2>Does it stay good?</h2>
   <p class="body">A model's validation score is a snapshot. Production is not a snapshot — transaction patterns drift, fraud tactics evolve, and a model that scored 0.977 ROC-AUC on Tuesday can quietly degrade by Friday with <strong>no error, no crash, and no alert</strong>, unless something is specifically watching for it.</p>
-  <p class="body">To test this, we ran the deployed model against five sequential slices of held-out data (~11,393 transactions each), simulating the kind of gradual population drift a live system would encounter over time, and tracked three things Sentinel monitors continuously: <strong>recall, feature-level PSI, and cost.</strong></p>
+  <p class="body">To test this, we ran the deployed model against five sequential slices of held-out data (~11,393 transactions each), simulating the kind of gradual population drift a live system would encounter over time, and tracked three things Payesh monitors continuously: <strong>recall, feature-level PSI, and cost.</strong></p>
 
   <!-- Period table -->
   <div class="period-table-wrap">
@@ -300,6 +300,7 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
           <td>54.5%</td>
           <td><span class="psi-drift">0.0088</span></td>
           <td><span class="psi-drift">Amount_log (PSI 0.064)</span></td>
+          <!-- CHECK: PSI 0.064 is below the 0.10 watch threshold, so something else set Watch. Find the rule in your code (e.g. precision falling from 100% to 54.5%) and add one sentence under the table naming it. -->
           <td><span class="status-badge watch">⚠️ Watch</span></td>
         </tr>
         <tr style="background:rgba(239,68,68,0.04)">
@@ -314,42 +315,45 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
     </table>
   </div>
 
+  <!-- CHECK: replace this illustrative example with the real fraud count per period (add it as a table column) and real intervals. -->
+  <p class="body" style="font-size:13px;">Each period contains only a small number of fraud cases, so per-period recall is noisy. For illustration, catching 12 of 20 fraud cases (60% recall) has a 95% Wilson interval of roughly 39% to 78%.</p>
+
   <!-- Recall bar chart -->
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin-bottom:1.4rem;">
-    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.9rem;">Recall Decay — 5 Production Periods</div>
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.9rem;">Recall Decay — 5 Simulated Periods</div>
     <div class="recall-bars" id="recallBars">
       <!-- rendered by JS -->
     </div>
     <div style="font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:.3rem;">
-      P1 baseline 88.9% → P5 final 60.0% · Alert threshold: 70% · <span style="color:var(--red)">PSI 5× climb on Amount_log</span>
+      P1 baseline 88.9% → P5 final 60.0% · Alert threshold: 70% · <span style="color:var(--red)">Amount_log PSI rose from 0.010 to 0.087</span>
     </div>
   </div>
 
   <!-- PSI climb -->
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin-bottom:1.4rem;">
-    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.9rem;">Amount_log PSI — Feature Drift Signal (5× climb)</div>
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.9rem;">Amount_log PSI — Feature Drift Signal</div>
     <div class="psi-climb">
       <!-- rendered by JS -->
     </div>
     <div style="font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:.3rem;">
-      PSI signal elevated at P3 → P4 (Watch), firing RECALL_ALERT at P5 · Watch threshold: 0.10 · Alert: 0.25
+      PSI rose every period but stayed below the 0.10 watch threshold · RECALL_ALERT fired at P5 on recall · Alert: 0.25
     </div>
   </div>
 
   <div class="callout finding">
     <div class="callout-label">🔴 Critical finding</div>
-    <p>By Period 5, recall had fallen from <strong>88.9% to 60.0%</strong> — a <strong>29-point drop</strong> — and PSI on the transaction-amount distribution had climbed <strong>nearly 5× from where it started</strong>. Sentinel flagged this automatically: <code style="font-family:var(--mono);font-size:12px;background:rgba(239,68,68,0.1);padding:1px 5px;border-radius:3px;">RECALL_ALERT: 60.0% &lt; 70% threshold</code></p>
+    <p>By Period 5, recall had fallen from <strong>88.9% to 60.0%</strong> — a <strong>29-point drop</strong> — and the recall alert fired: <code style="font-family:var(--mono);font-size:12px;background:rgba(239,68,68,0.1);padding:1px 5px;border-radius:3px;">RECALL_ALERT: 60.0% &lt; 70% threshold</code>. Over the same periods, PSI on Amount_log rose from 0.010 to 0.087 but stayed below the 0.10 watch threshold, so in this simulation PSI alone would not have raised an alert. Our later benchmark studies this gap directly.</p>
   </div>
 
   <div class="callout insight">
     <div class="callout-label">◈ Why this matters</div>
-    <p>This is the failure mode that matters most in fraud detection: <strong>the model doesn't break, it just quietly starts missing more fraud</strong>. Without a system watching recall and feature drift period-over-period, this decay is invisible until someone notices fraud losses climbing weeks later.</p>
+    <p>This is the failure mode that matters most in fraud detection: <strong>the model doesn't break, it just quietly starts missing more fraud</strong>. Without a system watching recall and feature drift period-over-period, this decay is invisible until someone notices fraud losses climbing weeks later. It also shows why a single drift number is not enough.</p>
   </div>
 
   <hr class="divider">
 
   <!-- Production reload test -->
-  <span class="sec-label">Proving production-readiness</span>
+  <span class="sec-label">Reload consistency check</span>
   <h2>Does the model survive the path into production?</h2>
   <p class="body">A model can score well in the notebook that trained it and then behave differently once serialized, stored, and reloaded from a model registry — the exact path a model takes into production. This is a less-discussed failure mode, but a real one.</p>
   <p class="body">We pushed the trained model and scaler to a private Hugging Face repository, then pulled them back down cold — no shared state, no cached objects — loaded them, and re-scored a held-out validation set.</p>
@@ -374,51 +378,51 @@ h3{font-family:var(--sans);font-size:1.05rem;font-weight:600;margin-bottom:.5rem
 
   <div class="callout result">
     <div class="callout-label">✓ Result</div>
-    <p>Performance is within noise of training-time scores — confirming the model behaves consistently after the <strong>exact serialize → store → reload cycle</strong> a production deployment actually uses, not just inside the training notebook. This is what "production-validated" actually means.</p>
+    <p>Performance is within noise of training-time scores. This confirms the model scores consistently after the serialize, store and reload path a deployment uses.</p>
   </div>
 
   <hr class="divider">
 
   <!-- Takeaways -->
   <span class="sec-label">What this demonstrates</span>
-  <h2>Three things Sentinel proved here</h2>
+  <h2>Three things this case study shows</h2>
 
   <div class="takeaways">
     <div class="takeaway">
       <div class="ta-num">01</div>
       <div class="ta-text">
         <h4>A strong validation score is not the same as a reliable production system</h4>
-        <p>This model's ROC-AUC never moved dramatically. The failure was entirely in recall and feature drift — metrics most dashboards don't surface by default. If you're only watching AUC, you're watching the wrong thing.</p>
+        <p>Training ROC-AUC of 0.977 describes the model on the day it was validated. Recall by period is what shows how it holds up afterwards, and many dashboards don't surface it by default.</p>
       </div>
     </div>
     <div class="takeaway">
       <div class="ta-num">02</div>
       <div class="ta-text">
-        <h4>Silent degradation is detectable before it becomes a loss event</h4>
-        <p>PSI on Amount_log was already elevated <strong>two periods before recall crossed the alert threshold</strong>. Sentinel's early signal gives you time to act — adjust threshold, investigate, or schedule retraining — before losses compound.</p>
+        <h4>Feature drift and performance decay moved together</h4>
+        <p>Recall fell below the alert threshold in period 5, while Amount_log PSI rose steadily across the earlier periods. A monitoring system should connect both signals.</p>
       </div>
     </div>
     <div class="takeaway">
       <div class="ta-num">03</div>
       <div class="ta-text">
         <h4>Threshold and cost tuning is not a one-time step</h4>
-        <p>The optimal threshold at training time (0.73) was based on the training-period cost structure. As drift accumulates, that optimal shifts. Sentinel's cost-sensitivity analysis is designed to be re-run continuously, not set once and forgotten.</p>
+        <p>The optimal threshold at training time (0.73) was based on the training-period cost structure. As drift accumulates, that optimal can shift. Payesh's cost-sensitivity analysis is designed to be re-run continuously, not set once and forgotten.</p>
       </div>
     </div>
   </div>
 
   <div class="callout note">
     <div class="callout-label">Methodology note</div>
-    <p>This evaluation uses the public ULB Credit Card Fraud dataset and simulated production-drift periods constructed from held-out data, not live customer transactions. It demonstrates Sentinel's monitoring methodology on a fully reproducible, independently verifiable benchmark. A second case study using the larger IEEE-CIS Fraud Detection dataset (590,540 transactions) tests the opposite failure mode — see <a href="case-study-ieee.html" style="color:var(--orange2);">Case Study 2: False-Alarm Resistance →</a></p>
+    <p>This evaluation uses the public ULB Credit Card Fraud dataset and simulated production-drift periods constructed from held-out data, not live customer transactions. It illustrates Payesh's monitoring approach on a public benchmark. A second case study using the larger IEEE-CIS Fraud Detection dataset (590,540 transactions) looks at the opposite case, a stable model — see <a href="case-study-ieee.html" style="color:var(--orange2);">Case Study 2: False-Alarm Resistance →</a></p>
     <div class="byline">Methodology developed by Syeda Beenish Fatima</div>
   </div>
 
   <!-- CTA -->
   <div class="bottom-cta">
     <h2>Does your production model have a recall you can verify?</h2>
-    <p>Most teams can't answer that question without running an audit. The Sentinel audit tells you — in 5–7 days, without system access, using your existing prediction logs.</p>
+    <p>Most teams can't answer that question without running an audit. The Payesh audit tells you — in 5–7 days, without system access, using your existing prediction logs.</p>
     <div class="cta-row">
-      <button class="btn-primary" onclick="window.location.href='mailto:hello@strataforge3.com?subject=Sentinel%20Audit%20Request%20-%20Case%20Study'">Book a Sentinel audit →</button>
+      <button class="btn-primary" onclick="window.location.href='mailto:hello@strataforge3.com?subject=Payesh%20Audit%20Request%20-%20Case%20Study'">Book a Payesh audit →</button>
       <button class="btn-ghost" onclick="window.location.href='sentinel.html'">See full methodology</button>
       <button class="btn-ghost" onclick="window.location.href='demo.html'">Try free health check</button>
     </div>
