@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EU AI Act Compliance for Fraud & Credit AI — Payesh</title>
-<meta name="description" content="Credit scoring AI is high-risk under the EU AI Act, and some fraud detection systems may be too. Payesh helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.">
+<meta name="description" content="Credit scoring AI is high-risk under the EU AI Act, and some fraud detection systems may be too. Payesh, from Strataforge3, helps teams organize monitoring evidence relevant to Articles 9–17. It supports compliance work and does not make an organization compliant.">
 
 <!-- FIX: external stylesheet link moved out of <style> and above it, with an absolute path so it resolves correctly regardless of route (e.g. /eu-ai-act) -->
 <link rel="stylesheet" href="/assets/styles.css">
@@ -196,11 +196,11 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <p class="eyebrow">EU AI Act · Compliance Guide for Financial AI</p>
   <h1>Your credit and fraud AI may well be<br><em>in scope.</em></h1>
-  <p class="body">The EU AI Act classifies credit scoring as high-risk, and some AML and fraud-related systems can fall in scope depending on what they do. High-risk means documented, monitored, and auditable, and that documentation takes time to build. Payesh (formerly Sentinel), from Strataforge3, helps produce supporting documentation for Articles 9–17 in 5–7 days, without system access.</p>
+  <p class="body">The EU AI Act classifies credit scoring as high-risk, and some AML and fraud-related systems can fall in scope depending on what they do. High-risk means documented, monitored, and auditable, and that documentation takes time to build. Payesh (formerly Sentinel), Strataforge3's production monitoring product, helps teams organize and document the monitoring evidence that Articles 9–17 call for. Strataforge3's two-week AI Risk Audit reviews the wider system.</p>
 
   <div class="callout note">
     <div class="cl">◈ Not legal advice</div>
-    <p>Payesh is a technical audit and observability service, not a legal or regulatory adviser. Its documentation supports your compliance work and does not replace legal review or a conformity assessment. See "What Payesh is not" below.</p>
+    <p>Payesh and the Strataforge3 AI Risk Audit are technical services, not legal or regulatory advice. Using either does not make an organization compliant, and neither replaces legal review or a conformity assessment. See "What Payesh is not" below.</p>
   </div>
 
   <!-- Deadline hero -->
@@ -249,7 +249,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <div class="callout gold">
     <div class="cl">◈ The fraud exception is narrower than it looks</div>
-    <p>Annex III creates a carve-out for AI used <strong>specifically to detect financial fraud.</strong> But if your fraud model also generates behavioural risk scores, segments customers, or informs decisions about access to services — the exception lapses and high-risk obligations apply in full. <strong>Each system needs individual assessment.</strong> Payesh's governance audit includes this classification.</p>
+    <p>Annex III creates a carve-out for AI used <strong>specifically to detect financial fraud.</strong> But if your fraud model also generates behavioural risk scores, segments customers, or informs decisions about access to services — the exception lapses and high-risk obligations apply in full. <strong>Each system needs individual assessment</strong>, ideally with a regulatory lawyer.</p>
   </div>
 
   <hr class="div">
@@ -258,55 +258,46 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
   <span class="sec-label orange">What high-risk compliance requires</span>
   <h2>Articles 9–17: what you must document and prove.</h2>
 
-  <!-- CHECK: every product layer named below (Explain, Govern, Detect) must exist today. If one is planned, write "planned" in its tag or remove the tag. -->
   <div class="article-grid">
     <div class="article-card">
       <div class="art-num">Article 9</div>
       <div class="art-title">Risk management system</div>
-      <div class="art-body">A documented, continuous process for identifying and mitigating risks — from development through decommissioning. Not a one-time assessment.</div>
-      <span class="sentinel-tag">◈ Payesh produces this</span>
+      <div class="art-body">A documented, continuous process for identifying and mitigating risks — from development through decommissioning. Not a one-time assessment.</div><span class="sentinel-tag">◈ Payesh: monitoring record</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 10</div>
       <div class="art-title">Data governance</div>
       <div class="art-body">Training, validation, and testing datasets must be documented, relevant, representative, and free of bias. For credit models: documented data lineage and bias testing.</div>
-      <span class="sentinel-tag">◈ Payesh covers data section</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 11</div>
       <div class="art-title">Technical documentation</div>
       <div class="art-body">Before deployment, providers must produce documentation sufficient for regulators to assess compliance — kept up to date throughout the system's operational life.</div>
-      <span class="sentinel-tag">◈ Payesh produces this</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 12</div>
       <div class="art-title">Record-keeping and logging</div>
-      <div class="art-body">High-risk systems must log activity automatically to enable post-hoc investigation. DORA overlap applies here for financial institutions.</div>
-      <span class="sentinel-tag">◈ Payesh audit trail</span>
+      <div class="art-body">High-risk systems must log activity automatically to enable post-hoc investigation. DORA overlap applies here for financial institutions.</div><span class="sentinel-tag">◈ Payesh: timestamped check record (supporting evidence)</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 13</div>
       <div class="art-title">Transparency</div>
       <div class="art-body">Deployers must be given sufficient information to understand what the system does, its limitations, and how to interpret its outputs. Explainability is a requirement, not a feature.</div>
-      <span class="sentinel-tag">◈ Payesh Explain layer</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 14</div>
       <div class="art-title">Human oversight</div>
       <div class="art-body">High-risk systems must enable human oversight. Systems must be designed so people can oversee them, intervene, override or halt them.</div>
-      <span class="sentinel-tag">◈ Covered in Payesh Govern</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 15</div>
       <div class="art-title">Accuracy and robustness</div>
-      <div class="art-body">Systems must maintain appropriate accuracy throughout their lifecycle. Performance must be documented, monitored, and demonstrated — not assumed from training metrics alone.</div>
-      <span class="sentinel-tag">◈ Payesh Detect layer</span>
+      <div class="art-body">Systems must maintain appropriate accuracy throughout their lifecycle. Performance must be documented, monitored, and demonstrated — not assumed from training metrics alone.</div><span class="sentinel-tag">◈ Payesh: performance against baseline</span>
     </div>
     <div class="article-card">
       <div class="art-num">Article 17</div>
       <div class="art-title">Quality management system</div>
       <div class="art-body">Providers must have a QMS covering risk management, testing, monitoring, corrective action, and documentation throughout the system's life.</div>
-      <span class="sentinel-tag">◈ Payesh Govern layer</span>
     </div>
   </div>
 
@@ -354,22 +345,24 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
   <hr class="div">
 
   <!-- What Payesh produces -->
-  <span class="sec-label teal">What Payesh produces</span>
-  <h2>Supporting documentation for Articles 9–17. In 5–7 days.</h2>
-  <p class="body">Payesh produces the <strong>technical documentation, monitoring evidence, and explainability outputs</strong> that Articles 9–17 require you to have — the things your compliance team, legal team, and regulator will ask for.</p>
+  <span class="sec-label teal">What Payesh provides</span>
+  <h2>Monitoring evidence for Articles 9, 12 and 15.</h2>
+  <p class="body">You send the scores your model already produces; Payesh never needs to host or retrain your model. Each check returns an <strong>alert level, a plain-language summary and a timestamped evidence record</strong> that can feed the documentation your compliance team maintains.</p>
 
   <div class="deliverable-list">
-    <div class="del-row"><div class="del-art">Art. 9</div><div class="del-content"><h4>Risk management system documentation</h4><p>Continuous risk identification and mitigation record — recall decay, feature drift signals, alert history, and corrective action log.</p></div><div class="del-status">✓ Included</div></div>
-    <div class="del-row"><div class="del-art">Art. 11</div><div class="del-content"><h4>Technical documentation package</h4><p>Model architecture, training configuration, feature set, threshold selection rationale, and production performance record — sufficient for regulatory review.</p></div><div class="del-status">✓ Included</div></div>
-    <div class="del-row"><div class="del-art">Art. 12</div><div class="del-content"><h4>Automated audit trail</h4><p>Production period logs with timestamped performance metrics, alert triggers, and threshold events — designed to support DORA-related evidence and post-hoc regulatory review.</p></div><div class="del-status">✓ Included</div></div>
-    <div class="del-row"><div class="del-art">Art. 13</div><div class="del-content"><h4>Explainability outputs</h4><p>Feature attribution per decision, counterfactual explanations, and plain-language executive summary — transparency your deployers and regulators need.</p></div><div class="del-status">✓ Included</div></div>
-    <div class="del-row"><div class="del-art">Art. 15</div><div class="del-content"><h4>Performance monitoring evidence</h4><p>ROC-AUC, recall, precision, and PSI trends across production periods — documented, timestamped, benchmarked against validated baseline at deployment.</p></div><div class="del-status">✓ Included</div></div>
-    <div class="del-row"><div class="del-art">Art. 17</div><div class="del-content"><h4>Quality management documentation</h4><p>Threshold selection and optimisation record, retraining triggers, human oversight checkpoints, and corrective action framework.</p></div><div class="del-status">✓ Included</div></div>
+    <div class="del-row"><div class="del-art">Art. 9</div><div class="del-content"><h4>Continuous monitoring record</h4><p>Each check compares recent model behaviour with its baseline and returns an alert level and a plain-language summary. Change history between checks shows how risk has moved over time.</p></div><div class="del-status">Supports</div></div>
+    <div class="del-row"><div class="del-art">Art. 12</div><div class="del-content"><h4>Timestamped evidence record</h4><p>Every check produces a timestamped evidence record. It supports post-hoc review and does not replace the automatic event logging the system itself must provide.</p></div><div class="del-status">Supports</div></div>
+    <div class="del-row"><div class="del-art">Art. 15</div><div class="del-content"><h4>Performance monitoring evidence</h4><p>How current behaviour compares with the validated baseline, and how serious any shift is — documented and timestamped rather than assumed from training metrics.</p></div><div class="del-status">Supports</div></div>
+  </div>
+
+  <div class="callout teal">
+    <div class="cl">◈ Wider system review</div>
+    <p>The <strong>Strataforge3 AI Risk Audit</strong> is a separate, fixed-fee, two-week review of an AI system across four risk surfaces (data exposure, architecture brittleness, output reliability and operational readiness). Its evidence and ranked findings can feed your own compliance documentation. Enterprise plans can bundle both.</p>
   </div>
 
   <div class="callout note">
     <div class="cl">◈ DORA overlap</div>
-    <p>For financial institutions, the EU AI Act sits alongside DORA (applies from January 2025). DORA requires ICT risk management, incident reporting, and third-party risk oversight. <strong>Payesh's audit trail and monitoring documentation can serve as supporting evidence under both frameworks</strong> — it supports your compliance work and does not satisfy either framework on its own.</p>
+    <p>For financial institutions, the EU AI Act sits alongside DORA (applies from January 2025). DORA requires ICT risk management, incident reporting, and third-party risk oversight. <strong>Payesh's timestamped evidence records can serve as supporting evidence under both frameworks</strong> — it supports your compliance work and does not satisfy either framework on its own.</p>
   </div>
 
   <hr class="div">
@@ -377,7 +370,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
   <!-- Case studies -->
   <span class="sec-label teal">Methodology in practice</span>
   <h2>Two illustrative case studies on public datasets.</h2>
-  <p class="body">The documentation Payesh produces is grounded in an observability methodology, not a template. Two simulated-drift case studies on public datasets illustrate the monitoring approach behind every audit engagement.</p>
+  <p class="body">Payesh is grounded in an observability methodology, not a template. Two simulated-drift case studies on public datasets illustrate the monitoring approach.</p>
 
   <div class="cs-cards">
     <a href="case-study-fraud.html" class="cs-card c1">
@@ -398,7 +391,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
 
   <!-- MEMO TEASER -->
   <span class="sec-label blue">Research · Working memo</span>
-  <h2>The governance argument behind Payesh.</h2>
+  <h2>The governance argument behind our research.</h2>
   <p class="body">The distinction between drift detection and output admissibility — what the EU AI Act actually needs from monitoring systems — is explored in depth in a working memo published by Strataforge3's founder.</p>
 
   <div class="memo-teaser">
@@ -422,16 +415,16 @@ hr.div{border:none;border-top:1px solid var(--border);margin:2rem 0;}
   <!-- Honest box -->
   <div class="honest-box">
     <h4>What Payesh is not</h4>
-    <p>Payesh is a technical audit and observability service, not a legal or regulatory adviser. The documentation it produces supports your compliance function — it does not replace legal review, a conformity assessment, or EU database registration, all of which remain your responsibility. If you are uncertain whether your specific AI system falls under Annex III, consult a regulatory lawyer before relying on any technical output.</p>
+    <p>Payesh is a production monitoring product, and the Strataforge3 AI Risk Audit is a system review. Neither is a legal or regulatory adviser, and using either does not make an organization compliant. The evidence they produce supports your compliance function — it does not replace legal review, a conformity assessment, or EU database registration, all of which remain your responsibility. If you are uncertain whether your specific AI system falls under Annex III, consult a regulatory lawyer before relying on any technical output.</p>
   </div>
 
   <div class="bottom-cta">
-    <h2>Start closing the documentation gap in 5–7 days.</h2>
-    <p>Articles 9–17 technical documentation, monitoring evidence, and explainability outputs — without system access, without downtime, and without a six-month engagement.</p>
+    <h2>Start collecting monitoring evidence.</h2>
+    <p>Payesh plans start at $20 a month, with access by request while we complete company registration. For a point-in-time review of a whole system, the Strataforge3 AI Risk Audit is a fixed-fee, two-week engagement.</p>
     <div class="cta-row">
-      <button class="btn-pr" onclick="window.location.href='mailto:hello@strataforge3.com?subject=EU%20AI%20Act%20Compliance%20-%20Payesh%20Documentation'">Get the documentation →</button>
-      <button class="btn-gh" onclick="window.location.href='sentinel.html'">See full audit scope</button>
-      <button class="btn-gh" onclick="window.location.href='pricing.html'">View pricing</button>
+      <button class="btn-pr" onclick="window.location.href='pricing.html#payesh'">See Payesh plans →</button>
+      <button class="btn-gh" onclick="window.location.href='audit-offer.html'">See the AI Risk Audit</button>
+      <button class="btn-gh" onclick="window.location.href='sentinel.html'">Payesh methodology</button>
     </div>
   </div>
 
