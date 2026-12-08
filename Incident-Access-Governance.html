@@ -96,6 +96,7 @@
       <div class="section-head">
         <span class="kicker">A WORKING EXAMPLE</span>
         <h2>Wiring monitoring thresholds directly into access governance.</h2>
+        <!-- CHECK: every capability in the next two paragraphs (automatic tiered containment, rate limit, manual-review gate, API scope revocation, hash-chained log entries for automatic actions) must be live today, not planned. Change any that are planned to "is designed to" or "will". -->
         <p>MaqasidAI/MACI's monitoring layer doesn't stop at logging when a classification-error pattern crosses a threshold — the threshold breach itself is the trigger for a pre-defined, staged access response, not a page to a human who then has to separately decide what to do and separately have the access to do it.</p>
         <p>Concretely: each monitored failure mode has a pre-authorized, proportionate response tied to it in advance — a first-tier breach automatically rate-limits the specific deployment path showing the anomaly, not the whole system; a second-tier breach forces that path into a manual-review gate, so requests queue for human sign-off instead of serving automatically; a third-tier breach revokes the affected API scope outright, pending investigation. None of these require someone to have both noticed the problem and separately held the access credentials to act on it — the authority to act is pre-granted to the monitoring system itself, scoped narrowly, and every automatic action writes to the same hash-chained lifecycle log described in the companion memo on lifecycle audit trails, so an automatic containment action is exactly as reviewable after the fact as a human-authorized one.</p>
       </div>
@@ -103,7 +104,8 @@
         <div class="bio-avatar">02</div>
         <div>
           <h3>Note on scope</h3>
-          <p>The staging matters more than the automation. An all-or-nothing kill switch is easy to design and too blunt to actually use — teams route around it, or don't build it at all because a false positive shutting down the whole system is worse than not having containment. A narrow, pre-scoped, tiered response is what makes automatic containment something a team will actually leave switched on.</p>
+          <p>Everything described in this memo refers to MaqasidAI/MACI. It does not describe Payesh (formerly Strataforge Sentinel), Strataforge3's audit and monitoring service, which is a separate product that observes and reports and does not take containment actions on a client's systems.</p>
+          <p style="margin-top:.8rem;">The staging matters more than the automation. An all-or-nothing kill switch is easy to design and too blunt to actually use — teams route around it, or don't build it at all because a false positive shutting down the whole system is worse than not having containment. A narrow, pre-scoped, tiered response is what makes automatic containment something a team will actually leave switched on.</p>
         </div>
       </div>
     </div>
